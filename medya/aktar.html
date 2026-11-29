@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>aktar</title>
+<script>
+// Yalnız VO Makers'ın kendi sosyal hesap sayfalarına, istenen medya dosyasını iletir.
+const IZIN=['https://www.instagram.com','https://www.facebook.com','https://www.pinterest.com','https://tr.pinterest.com','https://x.com','https://www.tiktok.com','https://studio.youtube.com'];
+addEventListener('message',async e=>{
+  if(!IZIN.includes(e.origin)||!e.data||e.data.tip!=='iste')return;
+  const ad=String(e.data.ad).replace(/[^a-zA-Z0-9_.-]/g,'');
+  const r=await fetch('/medya/'+ad,{cache:'reload'});const buf=await r.arrayBuffer();
+  e.source.postMessage({tip:'dosya',ad,tur:r.headers.get('content-type'),buf},e.origin,[buf]);
+});
+parent.postMessage({tip:'hazir'},'*');
+</script>
